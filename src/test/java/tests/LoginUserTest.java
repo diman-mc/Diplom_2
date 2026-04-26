@@ -1,14 +1,11 @@
 package tests;
 
 import models.CreateUser;
-import models.LoginUser;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import tests.BaseTest;
-import tests.UserSteps;
 import static org.junit.Assert.*;
 
 public class LoginUserTest extends BaseTest {
@@ -27,7 +24,6 @@ public class LoginUserTest extends BaseTest {
     @Test
     @Step("Логин пользователя с существующим почтой/паролем")
     public void userLoginTest(){
-        LoginUser loginUser = new LoginUser(email, password);
         Response response = UserSteps.loginAndGetUserBody(email, password);
 
         assertEquals(200, response.getStatusCode());
@@ -41,8 +37,7 @@ public class LoginUserTest extends BaseTest {
     @Test
     @Step("Логин пользователя с неверным логином и паролем")
     public void userIncorrectLoginTest(){
-        LoginUser loginUser = new LoginUser(email, password);
-        Response response = UserSteps.loginAndGetUserBody("yandex@test.com", "nonono");
+        Response response = UserSteps.loginAndGetUserBody("yandex@test.com","nonono");
 
         assertEquals(401, response.getStatusCode());
         boolean success = response.jsonPath().getBoolean("success");

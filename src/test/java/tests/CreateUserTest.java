@@ -5,10 +5,7 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.junit.After;
 import org.junit.Test;
-import tests.BaseTest;
-import tests.UserSteps;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 public class CreateUserTest extends BaseTest {
 
@@ -24,8 +21,7 @@ public class CreateUserTest extends BaseTest {
         Response response = UserSteps.CreateUser(user);
 
         assertEquals(200, response.getStatusCode());
-        boolean success = response.jsonPath().getBoolean("success");
-        assertTrue(success);
+        assertTrue(response.jsonPath().getBoolean("success"));
         isUserCreated = true;
     }
 
@@ -38,8 +34,7 @@ public class CreateUserTest extends BaseTest {
         Response response = UserSteps.CreateUser(user);
 
         assertEquals(403, response.getStatusCode());
-        boolean success = response.jsonPath().getBoolean("success");
-        assertTrue(!success);
+        assertFalse(response.jsonPath().getBoolean("success"));
         assertEquals("User already exists", response.jsonPath().getString("message"));
         isUserCreated = true;
     }
@@ -51,8 +46,7 @@ public class CreateUserTest extends BaseTest {
         Response response = UserSteps.CreateUser(user);
 
         assertEquals(403, response.getStatusCode());
-        boolean success = response.jsonPath().getBoolean("success");
-        assertTrue(!success);
+        assertFalse(response.jsonPath().getBoolean("success"));
         assertEquals("Email, password and name are required fields", response.jsonPath().getString("message"));
     }
 
